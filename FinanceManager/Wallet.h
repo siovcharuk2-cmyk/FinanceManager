@@ -9,5 +9,7 @@ public:
     Wallet(int id, std::string_view name, double balance)
         : Account{ id, name, balance }
     { }
+
+	void showInfo() const override;
 };
 

@@ -5,21 +5,16 @@ void Account::deposit(double amount)
 	if (amount > 0)
 		balance += amount;
 	else
-		std::cout << "Deposit amount must be positive\n";
+		std::cout << "Сума депозиту повинна бути додатною\n";
 }
 
 void Account::withdraw(double amount)
 {
-	if (amount > 0 && amount <= balance)
-		balance -= amount;
+	if (amount < 0)
+		std::cout << "Невірна сума зняття\n";
+	else if (amount > balance)
+		std::cout << "Недостатньо коштів\n";
 	else
-		std::cout << "Invalid withdrawal amount\n";
+		balance -= amount;
 }
 
-void Account::showInfo() const
-{
-	std::cout << "Wallet ID: " << id <<
-		"\nName: " << name <<
-		"\nBalance: " << balance <<
-		std::endl;
-}

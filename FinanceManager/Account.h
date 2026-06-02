@@ -20,7 +20,7 @@ public:
 
 	void deposit(double amount);
 	void withdraw(double amount);
-	virtual void showInfo() const;
+	virtual void showInfo() const = 0;
 
 	int getId() const { return id; }
 	std::string getName() const { return name; }

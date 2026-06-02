@@ -3,8 +3,8 @@
 void Card::showInfo() const
 {
 	std::cout << "Card ID: " << id <<
-		"\nName: " << name <<
-		"\nBalance: " << balance <<
-		"\nCard Type: " << cardType <<
+		"\nІм'я: " << name <<
+		"\nБаланс: " << balance <<
+		"\nТип картки: " << cardType <<
 		std::endl;
 }
