@@ -30,6 +30,12 @@
     <ClInclude Include="FinanceManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="FileService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ReportService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Account.cpp">
@@ -47,9 +53,27 @@
     <ClCompile Include="FinanceManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="FileService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ReportService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Text Include="lastID.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="accounts.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="expenses.txt">
+      <Filter>Resource Files</Filter>
+    </Text>
+    <Text Include="report.txt">
       <Filter>Resource Files</Filter>
     </Text>
   </ItemGroup>

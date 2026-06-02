@@ -16,5 +16,5 @@ public:
 	}
 
 	void showInfo() const override;
-	std::string getCardType() const { return cardType; }
+	std::string getCardType() const override { return cardType; }
 };

@@ -18,11 +18,12 @@ public:
 
 	virtual ~Account() = default;
 
-	void deposit(double amount);
-	void withdraw(double amount);
+	bool deposit(double amount);
+	bool withdraw(double amount);
 	virtual void showInfo() const = 0;
 
 	int getId() const { return id; }
 	std::string getName() const { return name; }
 	double getBalance() const { return balance; }
+	virtual std::string getCardType() const { return ""; }
 };

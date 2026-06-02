@@ -142,18 +142,26 @@
     <ClInclude Include="Account.h" />
     <ClInclude Include="Card.h" />
     <ClInclude Include="Expense.h" />
+    <ClInclude Include="FileService.h" />
     <ClInclude Include="FinanceManager.h" />
+    <ClInclude Include="ReportService.h" />
     <ClInclude Include="Wallet.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Account.cpp" />
     <ClCompile Include="Card.cpp" />
     <ClCompile Include="Expense.cpp" />
+    <ClCompile Include="FileService.cpp" />
     <ClCompile Include="FinanceManager.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="ReportService.cpp" />
     <ClCompile Include="Wallet.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <Text Include="accounts.txt" />
+    <Text Include="expenses.txt" />
     <Text Include="lastID.txt" />
+    <Text Include="report.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

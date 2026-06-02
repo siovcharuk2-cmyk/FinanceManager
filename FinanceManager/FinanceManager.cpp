@@ -1,5 +1,8 @@
 #include "FinanceManager.h"
 
+// ===============================
+// |      Додавання гаманця      |
+// ===============================
 void FinanceManager::addWallet()
 {
 	std::string name;
@@ -7,18 +10,24 @@ void FinanceManager::addWallet()
 	int id;
 
 	std::cout << "Введіть назву гаманця: ";
-	std::getline(std::cin, name);
+	std::cin >> name;
+	std::cin.ignore();
 	std::cout << "Введіть початковий баланс: ";
 	std::cin >> balance;
 	std::cin.ignore();
 
-	std::fstream lastIDFile("lastID.txt", std::ios::app);
-	if (lastIDFile.is_open())
+	std::ifstream inFile("lastID.txt");
+	if (inFile.is_open())
+		inFile >> id;
+	else
 	{
-		lastIDFile >> id;
-		lastIDFile << id + 1;
-		lastIDFile.close();
+		std::cout << "Не вдалося додати гаманець\n";
+		return;
 	}
+
+	std::ofstream outFile("lastID.txt");
+	if (outFile.is_open())
+		outFile << id + 1;
 	else
 	{
 		std::cout << "Не вдалося додати гаманець\n";
@@ -26,9 +35,14 @@ void FinanceManager::addWallet()
 	}
 
 	accounts.push_back(new Wallet(id, name, balance));
+	FileService::saveAccounts(accounts);
+	system("cls");
 	std::cout << "Гаманець додано з ID: " << id << std::endl;
 }
 
+// ===============================
+// |      Додавання картки       |
+// ===============================
 void FinanceManager::addCard()
 {
 	std::string name, cardType;
@@ -36,30 +50,42 @@ void FinanceManager::addCard()
 	int id;
 
 	std::cout << "Введіть назву картки: ";
-	std::getline(std::cin, name);
+	std::cin >> name;
+	std::cin.ignore();
 	std::cout << "Введіть початковий баланс: ";
 	std::cin >> balance;
 	std::cin.ignore();
 	std::cout << "Введіть тип картки: ";
-	std::getline(std::cin, cardType);
+	std::cin >> cardType;
+	std::cin.ignore();
 
-	std::fstream lastIDFile("lastID.txt", std::ios::app);
-	if (lastIDFile.is_open())
-	{
-		lastIDFile >> id;
-		lastIDFile << id + 1;
-		lastIDFile.close();
-	}
+	std::ifstream inFile("lastID.txt");
+	if (inFile.is_open())
+		inFile >> id;
 	else
 	{
-		std::cout << "Не вдалося додати картку\n";
+		std::cout << "Не вдалося додати гаманець\n";
+		return;
+	}
+
+	std::ofstream outFile("lastID.txt");
+	if (outFile.is_open())
+		outFile << id + 1;
+	else
+	{
+		std::cout << "Не вдалося додати гаманець\n";
 		return;
 	}
 
 	accounts.push_back(new Card(id, name, balance, cardType));
+	FileService::saveAccounts(accounts);
+	system("cls");
 	std::cout << "Картку додано з ID: " << id << std::endl;
 }
 
+// ===============================
+// |  Показати гаманці та картки |
+// ===============================
 void FinanceManager::showAllAccounts() const
 {
 	if (accounts.empty())
@@ -70,11 +96,14 @@ void FinanceManager::showAllAccounts() const
 
 	for (const auto& account : accounts)
 	{
-		account->showInfo();
 		std::cout << "-------------------\n";
+		account->showInfo();
 	}
 }
 
+// ====================================
+// |  Пошук картки або гаманця по ID  |
+// ====================================
 Account& FinanceManager::findById(int id) const
 {
 	if (accounts.empty())
@@ -89,6 +118,9 @@ Account& FinanceManager::findById(int id) const
 	throw std::runtime_error("Гаманець або картка не знайдено");
 }
 
+// ===============================
+// |      Внесення депозиту      |
+// ===============================
 void FinanceManager::deposit()
 {
 	std::cout << "Введіть id гаманця або картки для витрати: ";
@@ -111,10 +143,18 @@ void FinanceManager::deposit()
 	double amount;
 	std::cin >> amount;
 	std::cin.ignore();
-	account->deposit(amount);
+
+	if (!account->deposit(amount))
+		return;
+
+	FileService::saveAccounts(accounts);
+	system("cls");
 	std::cout << "Депозит успішний. Новий баланс: " << account->getBalance() << std::endl;
 }
 
+// ===============================
+// |       Внесення витрат       |
+// ===============================
 void FinanceManager::addExpense()
 {
 	std::cout << "Введіть id гаманця або картки для витрати: ";
@@ -137,9 +177,11 @@ void FinanceManager::addExpense()
 
 	std::time_t t = std::time(nullptr);
 	std::tm* now = std::localtime(&t);
-	date = std::to_string(now->tm_year + 1900) + "-" +
-		std::to_string(now->tm_mon + 1) + "-" +
-		std::to_string(now->tm_mday);
+	std::ostringstream dateStream;
+	dateStream << (now->tm_year + 1900) << "-"
+		<< std::setw(2) << std::setfill('0') << (now->tm_mon + 1) << "-"
+		<< std::setw(2) << std::setfill('0') << now->tm_mday;
+	date = dateStream.str();
 
 	int categoryChoice;
 	std::cout <<
@@ -166,8 +208,14 @@ void FinanceManager::addExpense()
 	std::cin >> amount;
 	std::cin.ignore();
 
-	account->withdraw(amount);
-	expenses.push_back(Expense(id, date, category, amount));
+	if (!account->withdraw(amount))
+		return;
 
+	expenses.push_back(Expense(id, date, category, amount));
+	FileService::saveAccounts(accounts);
+	FileService::saveExpenses(expenses);
+	FileService::saveReport(ReportService::generateReportDay(expenses), ReportService::generateReportWeek(expenses), ReportService::generateReportMonth(expenses));
+	FileService::saveRating();
+	system("cls");
 	std::cout << "Витрата додана. Новий баланс: " << account->getBalance() << std::endl;
 }
